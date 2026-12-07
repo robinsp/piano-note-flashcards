@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Icon preview</title>
+<!-- Review sheet for the app icon. tools/render-icons.sh --previews screenshots it:
+     #sizes at 1x (true pixel sizes), #home at 3x (like an iPhone screen). -->
+<style>
+  body { margin: 0; font: 13px/1.3 -apple-system, "Avenir Next", system-ui, sans-serif; }
+  section { display: none; }
+  section:target { display: block; }
+
+  #sizes { background: #e9ece8; color: #17201d; padding: 24px; height: 560px; box-sizing: border-box; }
+  #sizes .row { display: flex; align-items: flex-end; gap: 28px; }
+  #sizes figure { margin: 0; text-align: center; }
+  #sizes figcaption { margin-top: 6px; color: #55625e; }
+  #sizes img { display: block; }
+  .mask-ios { border-radius: 22.5%; }
+  .mask-circle { border-radius: 50%; }
+
+  #home {
+    width: 390px; height: 300px; box-sizing: border-box; padding: 34px 27px 0;
+    background: linear-gradient(160deg, #6b7fa8 0%, #3b4a6b 55%, #2a2f45 100%);
+    color: #fff;
+  }
+  .grid { display: grid; grid-template-columns: repeat(4, 60px); justify-content: space-between; row-gap: 26px; }
+  .app { text-align: center; font-size: 11px; letter-spacing: 0.01em; }
+  .app .tile, .app img { display: block; width: 60px; height: 60px; border-radius: 13.5px; margin-bottom: 5px; }
+  .settings {
+    margin-top: 30px; background: #fff; color: #000; border-radius: 10px; font-size: 15px;
+  }
+  .settings div { display: flex; align-items: center; gap: 12px; padding: 7px 12px; }
+  .settings div + div { border-top: 0.5px solid #d6d6db; }
+  .settings .s, .settings img { width: 29px; height: 29px; border-radius: 6.5px; flex: none; }
+</style>
+</head>
+<body>
+
+<section id="sizes">
+  <div class="row">
+    <figure><img src="../icons/icon-512.png" width="512" height="512" alt=""><figcaption>512</figcaption></figure>
+    <div>
+      <div class="row">
+        <figure><img src="../icons/icon-180.png" width="180" height="180" alt=""><figcaption>180</figcaption></figure>
+      </div>
+      <div class="row" style="margin-top:24px">
+        <figure><img src="../icons/icon-180.png" width="60" height="60" alt=""><figcaption>60</figcaption></figure>
+        <figure><img src="../icons/icon-180.png" width="29" height="29" alt=""><figcaption>29</figcaption></figure>
+        <figure><img class="mask-ios" src="../icons/icon-180.png" width="60" height="60" alt=""><figcaption>iOS</figcaption></figure>
+        <figure><img class="mask-circle" src="../icons/icon-192.png" width="60" height="60" alt=""><figcaption>circle</figcaption></figure>
+      </div>
+      <div class="row" style="margin-top:24px">
+        <figure><img class="mask-circle" src="../icons/icon-512.png" width="160" height="160" alt=""><figcaption>maskable, circle</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="home">
+  <div class="grid">
+    <div class="app"><div class="tile" style="background:#34c759"></div>Messages</div>
+    <div class="app"><img src="../icons/icon-180.png" alt="">Note Cards</div>
+    <div class="app"><div class="tile" style="background:#ff9f0a"></div>Notes</div>
+    <div class="app"><div class="tile" style="background:#0a84ff"></div>Files</div>
+  </div>
+  <div class="settings">
+    <div><span class="s" style="background:#ff3b30"></span>Notifications</div>
+    <div><img class="s" src="../icons/icon-180.png" alt="">Note Cards</div>
+    <div><span class="s" style="background:#8e8e93"></span>General</div>
+  </div>
+</section>
+
+</body>
+</html>
