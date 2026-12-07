@@ -10,7 +10,7 @@
 //
 // Bump VERSION whenever any file in APP_FILES changes.
 
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE_PREFIX = 'piano-note-flashcards-';
 const CACHE = CACHE_PREFIX + VERSION;
 

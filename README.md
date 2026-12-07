@@ -10,13 +10,17 @@ which ones you missed.
 - **Left hand**: bass clef, C2 up to middle C (C4).
 - **Both hands**: grand staff, the note appears in either staff.
 
-Every card uses one of the 15 major key signatures (C, 1 to 7 sharps, 1 to 7
+Setup also asks about key signatures, with two choices: **Mix** (the default) or
+**C major**. C major draws no key signature; everything else is the same as Mix,
+including the occasional printed accidental.
+
+In Mix, every card uses one of the 15 major key signatures (C, 1 to 7 sharps, 1 to 7
 flats), and the key signature counts: an F in G major is F♯, so the right answer
 is the black key. About one card in five also has a sharp, flat or natural printed
 on the note, which overrides the signature. Answers are checked by pitch, not
 octave, so E♯ is the F key, C♭ is the B key, and so on.
 
-Nothing is stored: no accounts, no statistics, no settings.
+Nothing is stored: no accounts, no statistics, no settings (the key-signature choice resets to Mix on each launch).
 
 <img src="docs/screenshots/01-setup.png" width="220" alt="Hand selection"> <img src="docs/screenshots/04-left-wrong.png" width="220" alt="A wrong answer in the bass clef"> <img src="docs/screenshots/06-summary.png" width="220" alt="Session summary">
 
@@ -88,7 +92,7 @@ then it needs the site again to reinstall.
 ## Changing the app
 
 - `js/theory.js`: key signatures, staff positions, pitch resolution (no DOM).
-- `js/session.js`: random card generation.
+- `js/session.js`: random card generation, including the C major / Mix key mode.
 - `js/staff.js`: draws the staff as SVG. `js/glyphs.js` holds the clef,
   accidental and notehead outlines.
 - `js/app.js`, `css/app.css`, `index.html`: the interface.

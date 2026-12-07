@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-import { HANDS, SESSION_LENGTH, makeCard, makeSession, printedAccidentalOptions } from '../js/session.js';
+import { DEFAULT_KEY_MODE, HANDS, KEY_MODES, SESSION_LENGTH, makeCard, makeSession, printedAccidentalOptions } from '../js/session.js';
 import { CLEFS, KEYS, keyAlteration, keyById, pitchClass, staffPosition } from '../js/theory.js';
 
 // Small deterministic generator (mulberry32) so the tests are repeatable.
@@ -103,4 +103,52 @@ test('the stored answer is the pitch class of the note in its key', () => {
 test('all 12 piano keys are reachable as answers', () => {
   const answers = new Set(manyCards('both').map((c) => c.answer));
   assert.equal(answers.size, 12);
+});
+
+const manyCardsIn = (hand, mode, n = 4000) => {
+  const rng = seeded(99);
+  return Array.from({ length: n }, () => makeCard(hand, rng, mode));
+};
+
+test('there are exactly two key modes and Mix is the default', () => {
+  assert.deepEqual(Object.keys(KEY_MODES).sort(), ['c', 'mix']);
+  assert.equal(DEFAULT_KEY_MODE, 'mix');
+});
+
+test('C major mode never has a signature; printed accidentals still appear and resolve by pitch', () => {
+  for (const hand of ['right', 'left', 'both']) {
+    const cards = manyCardsIn(hand, 'c');
+    for (const card of cards) {
+      assert.equal(card.key.id, 'C');
+      assert.equal(card.key.type, null);
+      assert.equal(card.answer, pitchClass(card.note, card.key));
+      // In C major no letter is altered, so a natural is never printed.
+      if (card.note.accidental) assert.notEqual(card.note.accidental, 'natural');
+    }
+    const printed = cards.filter((c) => c.note.accidental);
+    const share = printed.length / cards.length;
+    assert.ok(share > 0.1 && share < 0.3, `share was ${share}`);
+    assert.deepEqual([...new Set(printed.map((c) => c.note.accidental))].sort(), ['flat', 'sharp']);
+    assert.equal(new Set(cards.map((c) => c.answer)).size, 12);
+  }
+});
+
+test('C major sessions are 20 cards without repeats in a row', () => {
+  const cards = makeSession('both', undefined, seeded(3), 'c');
+  assert.equal(cards.length, 20);
+  assert.ok(cards.every((c) => c.key.id === 'C'));
+  const long = makeSession('left', 500, seeded(5), 'c');
+  for (let i = 1; i < long.length; i++) {
+    const [a, b] = [long[i - 1], long[i]];
+    assert.ok(a.note.letter !== b.note.letter || a.note.octave !== b.note.octave || a.note.accidental !== b.note.accidental);
+  }
+});
+
+test('Mix mode is the unchanged default behaviour', () => {
+  const a = makeSession('both', 200, seeded(11));
+  const b = makeSession('both', 200, seeded(11), 'mix');
+  assert.deepEqual(a, b);
+  const cards = manyCardsIn('both', 'mix');
+  assert.equal(new Set(cards.map((c) => c.key.id)).size, 15);
+  assert.ok(cards.some((c) => c.note.accidental));
 });
