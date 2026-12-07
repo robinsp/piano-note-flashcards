@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notation check</title>
+  <style>
+    body { margin: 16px; font: 14px/1.4 system-ui, sans-serif; color: #17201d; background: #fff; }
+    h1 { font-size: 18px; margin: 0 0 4px; }
+    h2 { font-size: 15px; margin: 20px 0 8px; }
+    p { margin: 0 0 8px; color: #55625e; }
+    .grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px 12px; }
+    .grid.wide { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    figure { margin: 0; }
+    figcaption { font-size: 12px; text-align: center; }
+    svg { width: 100%; height: auto; display: block; }
+    svg path { fill: currentColor; }
+  </style>
+</head>
+<body>
+  <h1>Notation check</h1>
+  <p>Every key signature in each clef, drawn by the same renderer the app uses (js/staff.js). Open through a local server: <code>/tools/notation-check.html</code>.</p>
+  <div id="out"></div>
+  <script type="module">
+    import { KEYS, keyById, notesInRange } from '../js/theory.js';
+    import { renderStaff } from '../js/staff.js';
+
+    const out = document.getElementById('out');
+    const section = (title, items, wide) => {
+      const h = document.createElement('h2');
+      h.textContent = title;
+      const grid = document.createElement('div');
+      grid.className = wide ? 'grid wide' : 'grid';
+      for (const { caption, svg } of items) {
+        const f = document.createElement('figure');
+        f.innerHTML = svg + '<figcaption></figcaption>';
+        f.querySelector('figcaption').textContent = caption;
+        grid.append(f);
+      }
+      out.append(h, grid);
+    };
+    const signature = (key) => (key.type ? `${key.count} ${key.type}${key.count > 1 ? 's' : ''}` : 'no accidentals');
+
+    for (const clef of ['treble', 'bass']) {
+      section(
+        `Key signatures, ${clef} clef`,
+        KEYS.map((key) => ({ caption: `${key.name} (${signature(key)})`, svg: renderStaff({ clefs: [clef], key }) })),
+      );
+    }
+
+    for (const clef of ['treble', 'bass']) {
+      section(
+        `Every note in range, ${clef} clef (C major)`,
+        notesInRange(clef).map((n) => ({
+          caption: `${n.letter}${n.octave}`,
+          svg: renderStaff({ clefs: [clef], key: keyById('C'), note: { clef, ...n, accidental: null } }),
+        })),
+      );
+    }
+
+    section('Printed accidentals and ledger lines', [
+      { caption: 'F♮4 in G major', svg: renderStaff({ clefs: ['treble'], key: keyById('G'), note: { clef: 'treble', letter: 'F', octave: 4, accidental: 'natural' } }) },
+      { caption: 'C♯4 (middle C sharp) in C major', svg: renderStaff({ clefs: ['treble'], key: keyById('C'), note: { clef: 'treble', letter: 'C', octave: 4, accidental: 'sharp' } }) },
+      { caption: 'B♭5 in D major', svg: renderStaff({ clefs: ['treble'], key: keyById('D'), note: { clef: 'treble', letter: 'B', octave: 5, accidental: 'flat' } }) },
+      { caption: 'E♮2 in B♭ major', svg: renderStaff({ clefs: ['bass'], key: keyById('Bb'), note: { clef: 'bass', letter: 'E', octave: 2, accidental: 'natural' } }) },
+      { caption: 'C♭4 (middle C flat) in F major', svg: renderStaff({ clefs: ['bass'], key: keyById('F'), note: { clef: 'bass', letter: 'C', octave: 4, accidental: 'flat' } }) },
+    ]);
+
+    section(
+      'Grand staff',
+      [
+        { caption: 'C♯ major, C4 in the treble staff (sounds C♯)', svg: renderStaff({ clefs: ['treble', 'bass'], key: keyById('C#'), note: { clef: 'treble', letter: 'C', octave: 4, accidental: null } }) },
+        { caption: 'C♭ major, C4 in the bass staff (sounds C♭ = B)', svg: renderStaff({ clefs: ['treble', 'bass'], key: keyById('Cb'), note: { clef: 'bass', letter: 'C', octave: 4, accidental: null } }) },
+        { caption: 'E major, C6', svg: renderStaff({ clefs: ['treble', 'bass'], key: keyById('E'), note: { clef: 'treble', letter: 'C', octave: 6, accidental: null } }) },
+        { caption: 'A♭ major, C2', svg: renderStaff({ clefs: ['treble', 'bass'], key: keyById('Ab'), note: { clef: 'bass', letter: 'C', octave: 2, accidental: null } }) },
+      ],
+      true,
+    );
+  </script>
+</body>
+</html>

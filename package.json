@@ -1,0 +1,8 @@
+{
+  "name": "piano-note-flashcards",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}
