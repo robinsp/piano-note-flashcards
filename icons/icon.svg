@@ -1,10 +1,49 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" fill="#1f4a43"/>
-  <rect x="0" y="140.5" width="512" height="7" fill="#f8f9f5"/>
-  <rect x="0" y="196.5" width="512" height="7" fill="#f8f9f5"/>
-  <rect x="0" y="252.5" width="512" height="7" fill="#f8f9f5"/>
-  <rect x="0" y="308.5" width="512" height="7" fill="#f8f9f5"/>
-  <rect x="0" y="364.5" width="512" height="7" fill="#f8f9f5"/>
-  <path fill="#e3b657" d="M97 -125C186 -125 295 -43 295 42C295 93 255 125 198 125C88 125 0 44 0 -42C0 -94 43 -125 97 -125Z" transform="translate(222.96 228) scale(0.224 -0.224)"/>
-  <rect fill="#e3b657" x="282.04" y="32" width="7" height="187"/>
+  <!-- App icon: a flashcard showing the note A, resting above the keyboard with A lit in brass.
+       Full-bleed square, no transparency: iOS and Android apply their own masks.
+       Card, note and the lit key sit inside the maskable safe circle (r = 205).
+       Regenerate the PNGs with tools/render-icons.sh. -->
+  <defs>
+    <radialGradient id="felt" cx="50%" cy="38%" r="70%">
+      <stop offset="0" stop-color="#28594f"/>
+      <stop offset="1" stop-color="#1a3f39"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#felt)"/>
+
+  <g transform="translate(256 210) scale(0.93) translate(-256 -204)">
+    <!-- the card behind: a stack, not a single sheet -->
+    <rect x="120" y="86" width="272" height="236" rx="22" fill="#a9c2ba" transform="rotate(7 256 204)"/>
+
+    <!-- the card -->
+    <g transform="rotate(-5 256 204)">
+      <rect x="124" y="98" width="272" height="236" rx="22" fill="#163530" opacity="0.45"/>
+      <rect x="120" y="86" width="272" height="236" rx="22" fill="#f8f9f5"/>
+      <g fill="#17201d">
+        <rect x="146" y="116" width="220" height="7"/>
+        <rect x="146" y="160" width="220" height="7"/>
+        <rect x="146" y="204" width="220" height="7"/>
+        <rect x="146" y="248" width="220" height="7"/>
+        <rect x="146" y="292" width="220" height="7"/>
+        <!-- A4, second space up in treble clef: notehead and stem -->
+        <path d="M97 -125C186 -125 295 -43 295 42C295 93 255 125 198 125C88 125 0 44 0 -42C0 -94 43 -125 97 -125Z" transform="translate(212 273.5) scale(0.21 -0.21)"/>
+        <rect x="267" y="112" width="8" height="158"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- keyboard -->
+  <rect x="0" y="362" width="512" height="150" fill="#163530"/>
+  <g fill="#fbf9f0">
+    <rect x="-30" y="372" width="108" height="140" rx="6"/>
+    <rect x="84" y="372" width="108" height="140" rx="6"/>
+    <rect x="312" y="372" width="108" height="140" rx="6"/>
+    <rect x="426" y="372" width="108" height="140" rx="6"/>
+  </g>
+  <rect x="198" y="372" width="108" height="140" rx="6" fill="#e3b657"/>
+  <g fill="#1a1b1d">
+    <rect x="54" y="362" width="54" height="84" rx="5"/>
+    <rect x="168" y="362" width="54" height="84" rx="5"/>
+    <rect x="282" y="362" width="54" height="84" rx="5"/>
+  </g>
 </svg>

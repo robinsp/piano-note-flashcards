@@ -96,6 +96,12 @@ then it needs the site again to reinstall.
 - `js/staff.js`: draws the staff as SVG. `js/glyphs.js` holds the clef,
   accidental and notehead outlines.
 - `js/app.js`, `css/app.css`, `index.html`: the interface.
+- `icons/icon.svg`: the app icon. After editing it, run `tools/render-icons.sh` to
+  regenerate `icon-180.png`, `icon-192.png` and `icon-512.png` (needs only Google
+  Chrome or Chromium; set `CHROME=` if it is not found). Keep the card, note and lit
+  key inside the centre circle (radius 40% of the width): the PNGs are declared
+  maskable. `tools/render-icons.sh --previews` also redraws the review images
+  ([sizes](docs/screenshots/icon-sizes.png), [home screen](docs/screenshots/icon-home.png)).
 - `sw.js`: offline cache. **Bump `VERSION` in `sw.js` whenever you change any app
   file**, otherwise installed copies keep using the old files. While developing,
   remember the browser is serving the cached copy too.

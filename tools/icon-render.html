@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<!-- Used by tools/render-icons.sh: draws icons/icon.svg at the pixel size given in the hash (#180). -->
+<meta charset="utf-8">
+<style>html, body { margin: 0; background: #1f4a43; } img { display: block; }</style>
+<img id="icon" src="../icons/icon.svg" alt="">
+<script>
+  const size = Number(location.hash.slice(1)) || 512;
+  icon.width = icon.height = size;
+</script>
