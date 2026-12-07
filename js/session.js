@@ -1,12 +1,20 @@
 // Card and session generation. Pure; the random source is injectable for tests.
 
-import { KEYS, keyAlteration, notesInRange, pitchClass } from './theory.js';
+import { KEYS, keyAlteration, keyById, notesInRange, pitchClass } from './theory.js';
 
 export const HANDS = {
   right: { label: 'Right hand', clefs: ['treble'] },
   left: { label: 'Left hand', clefs: ['bass'] },
   both: { label: 'Both hands', clefs: ['treble', 'bass'] },
 };
+
+// Key-signature choice on the setup screen. 'mix' draws a random one of all 15 major keys per card;
+// 'c' is C major: no key signature, but the occasional printed accidental stays.
+export const KEY_MODES = {
+  c: { label: 'C major', detail: 'No key signature' },
+  mix: { label: 'Mix', detail: 'Any key signature' },
+};
+export const DEFAULT_KEY_MODE = 'mix';
 
 export const SESSION_LENGTH = 20;
 
@@ -23,8 +31,8 @@ export function printedAccidentalOptions(key, letter) {
   return keyAlteration(key, letter) === 0 ? ['sharp', 'flat'] : ['natural'];
 }
 
-export function makeCard(hand, rng = Math.random) {
-  const key = pick(KEYS, rng);
+export function makeCard(hand, rng = Math.random, keyMode = DEFAULT_KEY_MODE) {
+  const key = keyMode === 'c' ? keyById('C') : pick(KEYS, rng);
   const clef = pick(HANDS[hand].clefs, rng);
   const { letter, octave } = pick(notesInRange(clef), rng);
   const accidental = rng() < PRINTED_ACCIDENTAL_RATE ? pick(printedAccidentalOptions(key, letter), rng) : null;
@@ -42,10 +50,10 @@ function sameCard(a, b) {
   );
 }
 
-export function makeSession(hand, length = SESSION_LENGTH, rng = Math.random) {
+export function makeSession(hand, length = SESSION_LENGTH, rng = Math.random, keyMode = DEFAULT_KEY_MODE) {
   const cards = [];
   while (cards.length < length) {
-    const card = makeCard(hand, rng);
+    const card = makeCard(hand, rng, keyMode);
     const previous = cards[cards.length - 1];
     if (previous && sameCard(previous, card)) continue;
     cards.push(card);

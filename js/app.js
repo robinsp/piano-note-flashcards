@@ -1,6 +1,6 @@
 // UI wiring: setup -> 20 cards -> summary. No persistence.
 
-import { HANDS, makeSession } from './session.js';
+import { DEFAULT_KEY_MODE, HANDS, KEY_MODES, makeSession } from './session.js';
 import { renderStaff } from './staff.js';
 import { PIANO_KEYS, spelledName } from './theory.js';
 
@@ -20,7 +20,8 @@ const WRONG_PAUSE_MS = 2400;
 // Computer keyboard shortcuts for laptop use, laid out like piano keys.
 const SHORTCUTS = { a: 0, w: 1, s: 2, e: 3, d: 4, f: 5, t: 6, g: 7, y: 8, h: 9, u: 10, j: 11 };
 
-let state = null; // { hand, cards, index, results: [{ card, played, correct }], locked, timer }
+let keyMode = DEFAULT_KEY_MODE; // setup choice, not persisted
+let state = null; // { hand, keyMode, cards, index, results: [{ card, played, correct }], locked, timer }
 
 function show(name) {
   for (const [key, el] of Object.entries(screens)) el.hidden = key !== name;
@@ -54,7 +55,32 @@ function answerWords(card) {
 
 /* ---------- setup ---------- */
 
+function buildKeyMode() {
+  const group = $('keymode');
+  for (const [mode, { label, detail }] of Object.entries(KEY_MODES)) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'keymode-option';
+    button.setAttribute('role', 'radio');
+    button.dataset.mode = mode;
+    button.innerHTML = `<span class="keymode-label">${label}</span><span class="keymode-detail">${detail}</span>`;
+    button.addEventListener('click', () => {
+      keyMode = mode;
+      syncKeyMode();
+    });
+    group.append(button);
+  }
+  syncKeyMode();
+}
+
+function syncKeyMode() {
+  for (const button of $('keymode').children) {
+    button.setAttribute('aria-checked', String(button.dataset.mode === keyMode));
+  }
+}
+
 function buildSetup() {
+  buildKeyMode();
   const list = $('hands');
   for (const { hand, detail } of HAND_CHOICES) {
     const button = document.createElement('button');
@@ -96,7 +122,7 @@ function keyButton(pitchClass) {
 
 function startSession(hand) {
   clearTimeout(state?.timer);
-  state = { hand, cards: makeSession(hand), index: 0, results: [], locked: false, timer: null };
+  state = { hand, keyMode, cards: makeSession(hand, undefined, Math.random, keyMode), index: 0, results: [], locked: false, timer: null };
   const ticks = $('ticks');
   ticks.replaceChildren(...state.cards.map(() => document.createElement('li')));
   show('play');
