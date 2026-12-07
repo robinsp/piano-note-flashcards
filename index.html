@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Piano Note Flashcards</title>
+  <meta name="description" content="Practise reading piano sheet music: one note, any key signature, tap the matching key.">
+  <meta name="theme-color" content="#1f4a43">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Note Cards">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <main id="app">
+    <section id="setup" class="screen" aria-labelledby="setup-title">
+      <header class="setup-head">
+        <p class="app-name">Piano note flashcards</p>
+        <h1 id="setup-title">Which hand?</h1>
+        <p class="setup-note">20 notes in any key signature. Tap the piano key that matches each one.</p>
+      </header>
+      <div class="hands" id="hands"></div>
+    </section>
+
+    <section id="play" class="screen" hidden aria-label="Practice">
+      <header class="play-head">
+        <button type="button" class="quit" id="quit" aria-label="End session">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <div class="progress">
+          <p class="count" id="count"></p>
+          <ol class="ticks" id="ticks" aria-hidden="true"></ol>
+        </div>
+      </header>
+      <div class="sheet" id="sheet"></div>
+      <p class="verdict" id="verdict" role="status" aria-live="polite"></p>
+      <div class="keyboard" id="keyboard" role="group" aria-label="Piano keys, C to B"></div>
+    </section>
+
+    <section id="summary" class="screen" hidden aria-labelledby="score">
+      <header class="summary-head">
+        <p class="app-name" id="summary-hand"></p>
+        <h1 id="score" tabindex="-1"></h1>
+        <p class="setup-note" id="summary-note"></p>
+      </header>
+      <ul class="missed" id="missed"></ul>
+      <div class="summary-actions">
+        <button type="button" class="action primary" id="again">Practise again</button>
+        <button type="button" class="action" id="change">Change hand</button>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

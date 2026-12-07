@@ -1,0 +1,355 @@
+/* Piano Note Flashcards.
+   A sheet of music on piano felt, with the keys underneath. Phone-first. */
+
+:root {
+  --felt: #1f4a43;
+  --felt-deep: #163530;
+  --felt-line: #3b6860;
+  --paper: #f8f9f5;
+  --ink: #17201d;
+  --ink-soft: #55625e;
+  --brass: #e3b657;
+  --on-felt: #eef3ef;
+  --on-felt-soft: #a9c2ba;
+  --right: #23915d;
+  --right-soft: #8fe0b5;
+  --wrong: #cf4338;
+  --wrong-soft: #ffb1a8;
+  --ivory: #fbf9f0;
+  --ebony: #1a1b1d;
+
+  --display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --text: "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+
+  --gutter: clamp(16px, 5vw, 24px);
+  color-scheme: only light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  height: 100%;
+  background: var(--felt-deep);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--felt);
+  color: var(--on-felt);
+  font: 400 17px/1.45 var(--text);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+button:focus-visible {
+  outline: 3px solid var(--brass);
+  outline-offset: 3px;
+}
+
+h1, p, ol, ul { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+
+[hidden] { display: none !important; }
+
+#app {
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.screen {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding:
+    calc(env(safe-area-inset-top) + 20px)
+    calc(env(safe-area-inset-right) + var(--gutter))
+    calc(env(safe-area-inset-bottom) + 20px)
+    calc(env(safe-area-inset-left) + var(--gutter));
+  display: flex;
+  flex-direction: column;
+}
+
+.staff { display: block; }
+.staff path { fill: currentColor; }
+
+/* ---------- shared type ---------- */
+
+.app-name {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--on-felt-soft);
+}
+
+h1 {
+  font: 400 clamp(44px, 13vw, 60px)/1.05 var(--display);
+  letter-spacing: -0.01em;
+  margin-top: 6px;
+  outline: none;
+}
+
+.setup-note {
+  margin-top: 12px;
+  max-width: 34ch;
+  color: var(--on-felt-soft);
+}
+
+/* ---------- setup ---------- */
+
+#setup { justify-content: center; gap: clamp(24px, 5vh, 40px); }
+
+.hands {
+  display: grid;
+  gap: 12px;
+}
+
+.hand {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  align-items: center;
+  gap: 18px;
+  min-height: 104px;
+  padding: 8px 20px 8px 14px;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 6px;
+  text-align: left;
+  box-shadow: 0 1px 0 #0003, 0 10px 24px -12px #0009;
+  transition: transform 0.08s ease-out;
+}
+
+.hand:active { transform: scale(0.985); }
+
+.hand-staff { display: grid; place-items: center; height: 88px; }
+.hand-staff .staff { height: 100%; width: auto; max-width: 100%; }
+
+.hand-text { display: grid; }
+.hand-label { font: 400 26px/1.15 var(--display); }
+.hand-detail { font-size: 15px; color: var(--ink-soft); }
+
+/* ---------- play ---------- */
+
+#play {
+  height: 100vh;
+  height: 100dvh;
+  padding-top: calc(env(safe-area-inset-top) + 8px);
+  padding-bottom: calc(env(safe-area-inset-bottom) + 12px);
+  gap: 10px;
+}
+
+.play-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: -10px;
+}
+
+.quit {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  color: var(--on-felt-soft);
+}
+
+.quit:active { background: var(--felt-deep); }
+
+.progress { flex: 1; display: grid; gap: 6px; }
+
+.count {
+  font-size: 15px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--on-felt-soft);
+}
+
+/* One tick per card: it fills in right or wrong as the session goes. */
+.ticks { display: flex; gap: 3px; }
+.ticks li { flex: 1; height: 5px; border-radius: 3px; background: var(--felt-line); }
+.ticks .now { background: var(--on-felt); }
+.ticks .right { background: var(--right-soft); }
+.ticks .wrong { background: var(--wrong-soft); }
+
+.sheet {
+  flex: 1 1 0;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  padding: 6px 14px;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 6px;
+  box-shadow: 0 1px 0 #0003, 0 14px 30px -14px #000a;
+}
+
+.sheet .staff {
+  width: 100%;
+  height: 100%;
+  max-height: 260px;
+}
+
+.sheet.grand .staff { max-height: 440px; }
+
+.sheet.is-right .note { color: var(--right); }
+.sheet.is-wrong .note { color: var(--wrong); }
+
+.verdict {
+  min-height: 2.9em;
+  display: grid;
+  align-content: center;
+  text-align: center;
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+.verdict.right { color: var(--right-soft); }
+.verdict.wrong { color: var(--wrong-soft); }
+
+.keyboard {
+  flex: none;
+  position: relative;
+  display: flex;
+  gap: 3px;
+  height: clamp(170px, 34dvh, 280px);
+  padding: 6px 4px 0;
+  background: var(--felt-deep);
+  border-radius: 8px 8px 10px 10px;
+  box-shadow: inset 0 3px 0 #7a1f2a; /* the red felt strip above a real keyboard */
+}
+
+.key { position: relative; transition: background-color 0.12s; }
+
+.key.white {
+  flex: 1;
+  background: var(--ivory);
+  border-radius: 0 0 7px 7px;
+  box-shadow: inset 0 -10px 0 #e3dfd0;
+}
+
+.key.white:active { background: #ece8d8; }
+
+.key.black {
+  --width: 9.2%;
+  position: absolute;
+  z-index: 1;
+  top: 6px;
+  left: calc(4px + (100% - 8px) * var(--boundary) / 7 - var(--width) / 2);
+  width: var(--width);
+  height: 60%;
+  background: var(--ebony);
+  border-radius: 0 0 5px 5px;
+  box-shadow: inset 0 -8px 0 #33353a, 0 3px 4px #0006;
+}
+
+.key.black:active { background: #2b2d31; }
+
+.key.right, .key.right:active { background: var(--right); box-shadow: inset 0 -10px 0 #1b774b; }
+.key.wrong, .key.wrong:active { background: var(--wrong); box-shadow: inset 0 -10px 0 #a93229; }
+
+/* A tick or cross as well as colour, so feedback does not rely on hue alone. */
+.key.right::after, .key.wrong::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  width: 22px;
+  height: 22px;
+  translate: -50% 0;
+  background: #fff;
+}
+
+.key.right::after {
+  clip-path: polygon(8% 52%, 22% 38%, 40% 58%, 78% 16%, 92% 30%, 40% 88%);
+}
+
+.key.wrong::after {
+  clip-path: polygon(14% 0, 50% 36%, 86% 0, 100% 14%, 64% 50%, 100% 86%, 86% 100%, 50% 64%, 14% 100%, 0 86%, 36% 50%, 0 14%);
+}
+
+.key.black.right::after, .key.black.wrong::after { width: 16px; height: 16px; bottom: 14px; }
+
+/* ---------- summary ---------- */
+
+#summary { gap: 24px; padding-top: calc(env(safe-area-inset-top) + 40px); }
+
+#score { font-variant-numeric: lining-nums; }
+
+.missed { display: grid; gap: 10px; }
+
+.missed li {
+  display: grid;
+  grid-template-columns: minmax(0, 150px) 1fr;
+  align-items: center;
+  gap: 16px;
+  padding: 4px 16px 4px 10px;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 6px;
+}
+
+.missed-staff .staff { width: 100%; height: auto; }
+.missed-text { display: grid; gap: 2px; }
+.missed-name { font-size: 21px; font-weight: 600; line-height: 1.2; }
+.missed-detail { font-size: 15px; color: var(--ink-soft); }
+
+.summary-actions {
+  display: grid;
+  gap: 10px;
+  margin-top: auto;
+  position: sticky;
+  bottom: 0;
+  /* Solid felt behind the buttons so the list scrolls away underneath them. */
+  margin-inline: calc(-1 * var(--gutter));
+  padding: 20px var(--gutter) calc(env(safe-area-inset-bottom) + 12px);
+  margin-bottom: calc(-1 * (env(safe-area-inset-bottom) + 20px));
+  background: linear-gradient(to bottom, transparent, var(--felt) 20px);
+}
+
+.action {
+  min-height: 56px;
+  padding: 0 20px;
+  border-radius: 6px;
+  font-weight: 600;
+  background: var(--felt-deep);
+  box-shadow: inset 0 0 0 1.5px var(--felt-line);
+}
+
+.action.primary {
+  background: var(--brass);
+  color: #2b2208;
+  box-shadow: 0 10px 24px -12px #000a;
+}
+
+.action:active { filter: brightness(0.94); }
+
+/* ---------- wider screens ---------- */
+
+@media (min-width: 620px) and (min-height: 700px) {
+  .screen { padding-top: 40px; padding-bottom: 40px; }
+  #play { padding-top: 28px; padding-bottom: 32px; }
+}
+
+/* Short viewports (phone landscape, small laptop windows). */
+@media (max-height: 560px) {
+  .keyboard { height: clamp(120px, 38dvh, 200px); }
+  .verdict { min-height: 1.6em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
