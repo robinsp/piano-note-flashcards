@@ -2,7 +2,7 @@
 
 A small offline web app for practising sheet-music note reading on piano.
 
-It shows one note on a staff, in a randomly chosen key signature, and you tap the
+It shows one note on a staff, in a random key signature or in C major, and you tap the
 matching key on a one-octave piano keyboard. Pick a hand, answer 20 notes, see
 which ones you missed.
 
